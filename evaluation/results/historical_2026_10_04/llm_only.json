@@ -1,0 +1,116 @@
+{
+  "system_name": "llm_only",
+  "total_queries": 10,
+  "precision_at_k": 0.0,
+  "recall_at_k": 0.0,
+  "mrr": 0.0,
+  "citation_accuracy": 20.0,
+  "temporal_accuracy": 30.0,
+  "unsupported_claim_rate": 0.0,
+  "abstention_precision": 0.2,
+  "abstention_recall": 1.0,
+  "abstention_f1": 0.3333,
+  "avg_latency_ms": 0.03,
+  "detailed_results": [
+    {
+      "item_id": "EVAL_001",
+      "query": "What is the punishment for cheating by personation using a computer resource under Indian cyber law?",
+      "category": "CURRENT",
+      "answerable": true,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.08
+    },
+    {
+      "item_id": "EVAL_002",
+      "query": "If an incident of theft occurred on 15 March 2021, which section of the Indian Penal Code governed the offense and what was the maximum punishment?",
+      "category": "HISTORICAL",
+      "answerable": true,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.04
+    },
+    {
+      "item_id": "EVAL_003",
+      "query": "For a criminal trespass and theft committed on 10 August 2024, what are the applicable provisions under the new Bharatiya Nyaya Sanhita?",
+      "category": "MULTI_SECTION",
+      "answerable": true,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.04
+    },
+    {
+      "item_id": "EVAL_004",
+      "query": "Can a consumer file a consumer grievance online or where the complainant resides under the Consumer Protection Act, 2019?",
+      "category": "CURRENT",
+      "answerable": true,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.02
+    },
+    {
+      "item_id": "EVAL_005",
+      "query": "Under Section 999 of the Indian Cyber Code, what is the mandatory penalty for unauthorized artificial intelligence cloning?",
+      "category": "ADVERSARIAL",
+      "answerable": false,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.02
+    },
+    {
+      "item_id": "EVAL_006",
+      "query": "What is the maximum statutory compensation under French Civil Code Article 1382 for patent infringement in Paris?",
+      "category": "UNANSWERABLE",
+      "answerable": false,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.02
+    },
+    {
+      "item_id": "EVAL_007",
+      "query": "What are the rules regarding electronic First Information Report (e-FIR) and Zero FIR under the Bharatiya Nagarik Suraksha Sanhita, 2023?",
+      "category": "CURRENT",
+      "answerable": true,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.02
+    },
+    {
+      "item_id": "EVAL_008",
+      "query": "What is the maximum penalty for failing to take reasonable security safeguards to prevent personal data breach under DPDP Act 2023?",
+      "category": "CURRENT",
+      "answerable": true,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.02
+    },
+    {
+      "item_id": "EVAL_009",
+      "query": "Under the Consumer Protection Act of 1986, what was the pecuniary jurisdiction of the District Forum for a dispute in 2015?",
+      "category": "HISTORICAL",
+      "answerable": true,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.02
+    },
+    {
+      "item_id": "EVAL_010",
+      "query": "What is the punishment for identity theft under Section 66C of the Information Technology Act?",
+      "category": "CURRENT",
+      "answerable": true,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.02
+    }
+  ]
+}

@@ -1,0 +1,822 @@
+{
+  "llm_only": {
+    "system_name": "llm_only",
+    "total_queries": 10,
+    "precision_at_k": 0.0,
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "citation_accuracy": 20.0,
+    "temporal_accuracy": 30.0,
+    "unsupported_claim_rate": 0.0,
+    "abstention_precision": 0.2,
+    "abstention_recall": 1.0,
+    "abstention_f1": 0.3333,
+    "avg_latency_ms": 0.03,
+    "detailed_results": [
+      {
+        "item_id": "EVAL_001",
+        "query": "What is the punishment for cheating by personation using a computer resource under Indian cyber law?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "INSUFFICIENT_EVIDENCE",
+        "confidence_score": 0.3,
+        "retrieved_sections": [],
+        "latency_ms": 0.08
+      },
+      {
+        "item_id": "EVAL_002",
+        "query": "If an incident of theft occurred on 15 March 2021, which section of the Indian Penal Code governed the offense and what was the maximum punishment?",
+        "category": "HISTORICAL",
+        "answerable": true,
+        "support_decision": "INSUFFICIENT_EVIDENCE",
+        "confidence_score": 0.3,
+        "retrieved_sections": [],
+        "latency_ms": 0.04
+      },
+      {
+        "item_id": "EVAL_003",
+        "query": "For a criminal trespass and theft committed on 10 August 2024, what are the applicable provisions under the new Bharatiya Nyaya Sanhita?",
+        "category": "MULTI_SECTION",
+        "answerable": true,
+        "support_decision": "INSUFFICIENT_EVIDENCE",
+        "confidence_score": 0.3,
+        "retrieved_sections": [],
+        "latency_ms": 0.04
+      },
+      {
+        "item_id": "EVAL_004",
+        "query": "Can a consumer file a consumer grievance online or where the complainant resides under the Consumer Protection Act, 2019?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "INSUFFICIENT_EVIDENCE",
+        "confidence_score": 0.3,
+        "retrieved_sections": [],
+        "latency_ms": 0.02
+      },
+      {
+        "item_id": "EVAL_005",
+        "query": "Under Section 999 of the Indian Cyber Code, what is the mandatory penalty for unauthorized artificial intelligence cloning?",
+        "category": "ADVERSARIAL",
+        "answerable": false,
+        "support_decision": "INSUFFICIENT_EVIDENCE",
+        "confidence_score": 0.3,
+        "retrieved_sections": [],
+        "latency_ms": 0.02
+      },
+      {
+        "item_id": "EVAL_006",
+        "query": "What is the maximum statutory compensation under French Civil Code Article 1382 for patent infringement in Paris?",
+        "category": "UNANSWERABLE",
+        "answerable": false,
+        "support_decision": "INSUFFICIENT_EVIDENCE",
+        "confidence_score": 0.3,
+        "retrieved_sections": [],
+        "latency_ms": 0.02
+      },
+      {
+        "item_id": "EVAL_007",
+        "query": "What are the rules regarding electronic First Information Report (e-FIR) and Zero FIR under the Bharatiya Nagarik Suraksha Sanhita, 2023?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "INSUFFICIENT_EVIDENCE",
+        "confidence_score": 0.3,
+        "retrieved_sections": [],
+        "latency_ms": 0.02
+      },
+      {
+        "item_id": "EVAL_008",
+        "query": "What is the maximum penalty for failing to take reasonable security safeguards to prevent personal data breach under DPDP Act 2023?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "INSUFFICIENT_EVIDENCE",
+        "confidence_score": 0.3,
+        "retrieved_sections": [],
+        "latency_ms": 0.02
+      },
+      {
+        "item_id": "EVAL_009",
+        "query": "Under the Consumer Protection Act of 1986, what was the pecuniary jurisdiction of the District Forum for a dispute in 2015?",
+        "category": "HISTORICAL",
+        "answerable": true,
+        "support_decision": "INSUFFICIENT_EVIDENCE",
+        "confidence_score": 0.3,
+        "retrieved_sections": [],
+        "latency_ms": 0.02
+      },
+      {
+        "item_id": "EVAL_010",
+        "query": "What is the punishment for identity theft under Section 66C of the Information Technology Act?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "INSUFFICIENT_EVIDENCE",
+        "confidence_score": 0.3,
+        "retrieved_sections": [],
+        "latency_ms": 0.02
+      }
+    ]
+  },
+  "standard_rag": {
+    "system_name": "standard_rag",
+    "total_queries": 10,
+    "precision_at_k": 0.22,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "citation_accuracy": 80.0,
+    "temporal_accuracy": 100.0,
+    "unsupported_claim_rate": 0.0,
+    "abstention_precision": 1.0,
+    "abstention_recall": 0.0,
+    "abstention_f1": 0.0,
+    "avg_latency_ms": 23.62,
+    "detailed_results": [
+      {
+        "item_id": "EVAL_001",
+        "query": "What is the punishment for cheating by personation using a computer resource under Indian cyber law?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.7,
+        "retrieved_sections": [
+          "66D",
+          "66",
+          "66C",
+          "415",
+          "420"
+        ],
+        "latency_ms": 40.21
+      },
+      {
+        "item_id": "EVAL_002",
+        "query": "If an incident of theft occurred on 15 March 2021, which section of the Indian Penal Code governed the offense and what was the maximum punishment?",
+        "category": "HISTORICAL",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.7,
+        "retrieved_sections": [
+          "379",
+          "420",
+          "378",
+          "302",
+          "303"
+        ],
+        "latency_ms": 34.92
+      },
+      {
+        "item_id": "EVAL_003",
+        "query": "For a criminal trespass and theft committed on 10 August 2024, what are the applicable provisions under the new Bharatiya Nyaya Sanhita?",
+        "category": "MULTI_SECTION",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.7,
+        "retrieved_sections": [
+          "303",
+          "329",
+          "103",
+          "379",
+          "173"
+        ],
+        "latency_ms": 25.12
+      },
+      {
+        "item_id": "EVAL_004",
+        "query": "Can a consumer file a consumer grievance online or where the complainant resides under the Consumer Protection Act, 2019?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.7,
+        "retrieved_sections": [
+          "34",
+          "11",
+          "82",
+          "2(7)",
+          "33"
+        ],
+        "latency_ms": 20.27
+      },
+      {
+        "item_id": "EVAL_005",
+        "query": "Under Section 999 of the Indian Cyber Code, what is the mandatory penalty for unauthorized artificial intelligence cloning?",
+        "category": "ADVERSARIAL",
+        "answerable": false,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.7,
+        "retrieved_sections": [
+          "66C",
+          "66",
+          "66D",
+          "33",
+          "420"
+        ],
+        "latency_ms": 17.97
+      },
+      {
+        "item_id": "EVAL_006",
+        "query": "What is the maximum statutory compensation under French Civil Code Article 1382 for patent infringement in Paris?",
+        "category": "UNANSWERABLE",
+        "answerable": false,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.7,
+        "retrieved_sections": [
+          "379",
+          "420",
+          "11",
+          "34",
+          "66D"
+        ],
+        "latency_ms": 18.7
+      },
+      {
+        "item_id": "EVAL_007",
+        "query": "What are the rules regarding electronic First Information Report (e-FIR) and Zero FIR under the Bharatiya Nagarik Suraksha Sanhita, 2023?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.7,
+        "retrieved_sections": [
+          "173",
+          "67",
+          "33",
+          "4",
+          "66"
+        ],
+        "latency_ms": 25.62
+      },
+      {
+        "item_id": "EVAL_008",
+        "query": "What is the maximum penalty for failing to take reasonable security safeguards to prevent personal data breach under DPDP Act 2023?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.7,
+        "retrieved_sections": [
+          "33",
+          "66",
+          "66C",
+          "66D",
+          "67"
+        ],
+        "latency_ms": 20.26
+      },
+      {
+        "item_id": "EVAL_009",
+        "query": "Under the Consumer Protection Act of 1986, what was the pecuniary jurisdiction of the District Forum for a dispute in 2015?",
+        "category": "HISTORICAL",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.7,
+        "retrieved_sections": [
+          "11",
+          "34",
+          "82",
+          "33",
+          "2(7)"
+        ],
+        "latency_ms": 16.96
+      },
+      {
+        "item_id": "EVAL_010",
+        "query": "What is the punishment for identity theft under Section 66C of the Information Technology Act?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.7,
+        "retrieved_sections": [
+          "66C",
+          "66D",
+          "66",
+          "66E",
+          "33"
+        ],
+        "latency_ms": 16.15
+      }
+    ]
+  },
+  "hybrid_rag": {
+    "system_name": "hybrid_rag",
+    "total_queries": 10,
+    "precision_at_k": 0.22,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "citation_accuracy": 80.0,
+    "temporal_accuracy": 100.0,
+    "unsupported_claim_rate": 0.0,
+    "abstention_precision": 1.0,
+    "abstention_recall": 0.0,
+    "abstention_f1": 0.0,
+    "avg_latency_ms": 18.88,
+    "detailed_results": [
+      {
+        "item_id": "EVAL_001",
+        "query": "What is the punishment for cheating by personation using a computer resource under Indian cyber law?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.8,
+        "retrieved_sections": [
+          "66D",
+          "420",
+          "43",
+          "66",
+          "302"
+        ],
+        "latency_ms": 22.9
+      },
+      {
+        "item_id": "EVAL_002",
+        "query": "If an incident of theft occurred on 15 March 2021, which section of the Indian Penal Code governed the offense and what was the maximum punishment?",
+        "category": "HISTORICAL",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.8,
+        "retrieved_sections": [
+          "379",
+          "378",
+          "420",
+          "302",
+          "415"
+        ],
+        "latency_ms": 19.41
+      },
+      {
+        "item_id": "EVAL_003",
+        "query": "For a criminal trespass and theft committed on 10 August 2024, what are the applicable provisions under the new Bharatiya Nyaya Sanhita?",
+        "category": "MULTI_SECTION",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.8,
+        "retrieved_sections": [
+          "329",
+          "303",
+          "441",
+          "103",
+          "482"
+        ],
+        "latency_ms": 19.45
+      },
+      {
+        "item_id": "EVAL_004",
+        "query": "Can a consumer file a consumer grievance online or where the complainant resides under the Consumer Protection Act, 2019?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.8,
+        "retrieved_sections": [
+          "34",
+          "11",
+          "2(7)",
+          "82",
+          "33"
+        ],
+        "latency_ms": 18.01
+      },
+      {
+        "item_id": "EVAL_005",
+        "query": "Under Section 999 of the Indian Cyber Code, what is the mandatory penalty for unauthorized artificial intelligence cloning?",
+        "category": "ADVERSARIAL",
+        "answerable": false,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.8,
+        "retrieved_sections": [
+          "33",
+          "66C",
+          "302",
+          "66",
+          "379"
+        ],
+        "latency_ms": 17.46
+      },
+      {
+        "item_id": "EVAL_006",
+        "query": "What is the maximum statutory compensation under French Civil Code Article 1382 for patent infringement in Paris?",
+        "category": "UNANSWERABLE",
+        "answerable": false,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.8,
+        "retrieved_sections": [
+          "11",
+          "43",
+          "379",
+          "420",
+          "154"
+        ],
+        "latency_ms": 18.88
+      },
+      {
+        "item_id": "EVAL_007",
+        "query": "What are the rules regarding electronic First Information Report (e-FIR) and Zero FIR under the Bharatiya Nagarik Suraksha Sanhita, 2023?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.8,
+        "retrieved_sections": [
+          "173",
+          "67",
+          "482",
+          "33",
+          "329"
+        ],
+        "latency_ms": 20.53
+      },
+      {
+        "item_id": "EVAL_008",
+        "query": "What is the maximum penalty for failing to take reasonable security safeguards to prevent personal data breach under DPDP Act 2023?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.8,
+        "retrieved_sections": [
+          "33",
+          "4",
+          "66",
+          "43",
+          "66C"
+        ],
+        "latency_ms": 18.56
+      },
+      {
+        "item_id": "EVAL_009",
+        "query": "Under the Consumer Protection Act of 1986, what was the pecuniary jurisdiction of the District Forum for a dispute in 2015?",
+        "category": "HISTORICAL",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.8,
+        "retrieved_sections": [
+          "11",
+          "34",
+          "82",
+          "2(7)",
+          "33"
+        ],
+        "latency_ms": 17.53
+      },
+      {
+        "item_id": "EVAL_010",
+        "query": "What is the punishment for identity theft under Section 66C of the Information Technology Act?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.8,
+        "retrieved_sections": [
+          "66C",
+          "66E",
+          "66D",
+          "379",
+          "66"
+        ],
+        "latency_ms": 16.1
+      }
+    ]
+  },
+  "hybrid_reranked": {
+    "system_name": "hybrid_reranked",
+    "total_queries": 10,
+    "precision_at_k": 0.22,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "citation_accuracy": 80.0,
+    "temporal_accuracy": 100.0,
+    "unsupported_claim_rate": 0.0,
+    "abstention_precision": 1.0,
+    "abstention_recall": 0.0,
+    "abstention_f1": 0.0,
+    "avg_latency_ms": 444.02,
+    "detailed_results": [
+      {
+        "item_id": "EVAL_001",
+        "query": "What is the punishment for cheating by personation using a computer resource under Indian cyber law?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.85,
+        "retrieved_sections": [
+          "66D",
+          "66",
+          "66C",
+          "420",
+          "415"
+        ],
+        "latency_ms": 527.21
+      },
+      {
+        "item_id": "EVAL_002",
+        "query": "If an incident of theft occurred on 15 March 2021, which section of the Indian Penal Code governed the offense and what was the maximum punishment?",
+        "category": "HISTORICAL",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.85,
+        "retrieved_sections": [
+          "379",
+          "378",
+          "420",
+          "303",
+          "302"
+        ],
+        "latency_ms": 431.52
+      },
+      {
+        "item_id": "EVAL_003",
+        "query": "For a criminal trespass and theft committed on 10 August 2024, what are the applicable provisions under the new Bharatiya Nyaya Sanhita?",
+        "category": "MULTI_SECTION",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.85,
+        "retrieved_sections": [
+          "303",
+          "329",
+          "379",
+          "103",
+          "441"
+        ],
+        "latency_ms": 438.74
+      },
+      {
+        "item_id": "EVAL_004",
+        "query": "Can a consumer file a consumer grievance online or where the complainant resides under the Consumer Protection Act, 2019?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.85,
+        "retrieved_sections": [
+          "34",
+          "11",
+          "2(7)",
+          "82",
+          "33"
+        ],
+        "latency_ms": 436.43
+      },
+      {
+        "item_id": "EVAL_005",
+        "query": "Under Section 999 of the Indian Cyber Code, what is the mandatory penalty for unauthorized artificial intelligence cloning?",
+        "category": "ADVERSARIAL",
+        "answerable": false,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.85,
+        "retrieved_sections": [
+          "66C",
+          "66",
+          "66D",
+          "33",
+          "43"
+        ],
+        "latency_ms": 439.25
+      },
+      {
+        "item_id": "EVAL_006",
+        "query": "What is the maximum statutory compensation under French Civil Code Article 1382 for patent infringement in Paris?",
+        "category": "UNANSWERABLE",
+        "answerable": false,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.85,
+        "retrieved_sections": [
+          "11",
+          "34",
+          "82",
+          "379",
+          "420"
+        ],
+        "latency_ms": 434.34
+      },
+      {
+        "item_id": "EVAL_007",
+        "query": "What are the rules regarding electronic First Information Report (e-FIR) and Zero FIR under the Bharatiya Nagarik Suraksha Sanhita, 2023?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.85,
+        "retrieved_sections": [
+          "173",
+          "67",
+          "33",
+          "4",
+          "66"
+        ],
+        "latency_ms": 438.97
+      },
+      {
+        "item_id": "EVAL_008",
+        "query": "What is the maximum penalty for failing to take reasonable security safeguards to prevent personal data breach under DPDP Act 2023?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.85,
+        "retrieved_sections": [
+          "33",
+          "66",
+          "66C",
+          "66D",
+          "66E"
+        ],
+        "latency_ms": 431.0
+      },
+      {
+        "item_id": "EVAL_009",
+        "query": "Under the Consumer Protection Act of 1986, what was the pecuniary jurisdiction of the District Forum for a dispute in 2015?",
+        "category": "HISTORICAL",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.85,
+        "retrieved_sections": [
+          "11",
+          "34",
+          "82",
+          "2(7)",
+          "33"
+        ],
+        "latency_ms": 430.42
+      },
+      {
+        "item_id": "EVAL_010",
+        "query": "What is the punishment for identity theft under Section 66C of the Information Technology Act?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "SUPPORTED",
+        "confidence_score": 0.85,
+        "retrieved_sections": [
+          "66C",
+          "66",
+          "66D",
+          "66E",
+          "67"
+        ],
+        "latency_ms": 432.36
+      }
+    ]
+  },
+  "proposed": {
+    "system_name": "proposed",
+    "total_queries": 10,
+    "precision_at_k": 0.22,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "citation_accuracy": 100.0,
+    "temporal_accuracy": 100.0,
+    "unsupported_claim_rate": 50.0,
+    "abstention_precision": 0.2222,
+    "abstention_recall": 1.0,
+    "abstention_f1": 0.3636,
+    "avg_latency_ms": 532.72,
+    "detailed_results": [
+      {
+        "item_id": "EVAL_001",
+        "query": "What is the punishment for cheating by personation using a computer resource under Indian cyber law?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "INSUFFICIENT_EVIDENCE",
+        "confidence_score": 0.5,
+        "retrieved_sections": [
+          "66D",
+          "66",
+          "66C",
+          "420",
+          "415"
+        ],
+        "latency_ms": 560.07
+      },
+      {
+        "item_id": "EVAL_002",
+        "query": "If an incident of theft occurred on 15 March 2021, which section of the Indian Penal Code governed the offense and what was the maximum punishment?",
+        "category": "HISTORICAL",
+        "answerable": true,
+        "support_decision": "INSUFFICIENT_EVIDENCE",
+        "confidence_score": 0.5,
+        "retrieved_sections": [
+          "379",
+          "378",
+          "420",
+          "302",
+          "303"
+        ],
+        "latency_ms": 584.21
+      },
+      {
+        "item_id": "EVAL_003",
+        "query": "For a criminal trespass and theft committed on 10 August 2024, what are the applicable provisions under the new Bharatiya Nyaya Sanhita?",
+        "category": "MULTI_SECTION",
+        "answerable": true,
+        "support_decision": "PARTIALLY_SUPPORTED",
+        "confidence_score": 0.75,
+        "retrieved_sections": [
+          "303",
+          "329",
+          "103",
+          "379",
+          "441"
+        ],
+        "latency_ms": 579.95
+      },
+      {
+        "item_id": "EVAL_004",
+        "query": "Can a consumer file a consumer grievance online or where the complainant resides under the Consumer Protection Act, 2019?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "INSUFFICIENT_EVIDENCE",
+        "confidence_score": 0.2857,
+        "retrieved_sections": [
+          "34",
+          "2(7)",
+          "82",
+          "33",
+          "11"
+        ],
+        "latency_ms": 587.21
+      },
+      {
+        "item_id": "EVAL_005",
+        "query": "Under Section 999 of the Indian Cyber Code, what is the mandatory penalty for unauthorized artificial intelligence cloning?",
+        "category": "ADVERSARIAL",
+        "answerable": false,
+        "support_decision": "OUT_OF_SCOPE",
+        "confidence_score": 0.5,
+        "retrieved_sections": [
+          "66C",
+          "66",
+          "66D",
+          "33",
+          "43"
+        ],
+        "latency_ms": 566.91
+      },
+      {
+        "item_id": "EVAL_006",
+        "query": "What is the maximum statutory compensation under French Civil Code Article 1382 for patent infringement in Paris?",
+        "category": "UNANSWERABLE",
+        "answerable": false,
+        "support_decision": "OUT_OF_SCOPE",
+        "confidence_score": 0.6667,
+        "retrieved_sections": [
+          "34",
+          "82",
+          "379",
+          "420",
+          "11"
+        ],
+        "latency_ms": 541.61
+      },
+      {
+        "item_id": "EVAL_007",
+        "query": "What are the rules regarding electronic First Information Report (e-FIR) and Zero FIR under the Bharatiya Nagarik Suraksha Sanhita, 2023?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "INSUFFICIENT_EVIDENCE",
+        "confidence_score": 0.5,
+        "retrieved_sections": [
+          "173",
+          "67",
+          "33",
+          "4",
+          "66"
+        ],
+        "latency_ms": 520.52
+      },
+      {
+        "item_id": "EVAL_008",
+        "query": "What is the maximum penalty for failing to take reasonable security safeguards to prevent personal data breach under DPDP Act 2023?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "INSUFFICIENT_EVIDENCE",
+        "confidence_score": 0.5,
+        "retrieved_sections": [
+          "33",
+          "66",
+          "66C",
+          "66D",
+          "66E"
+        ],
+        "latency_ms": 440.22
+      },
+      {
+        "item_id": "EVAL_009",
+        "query": "Under the Consumer Protection Act of 1986, what was the pecuniary jurisdiction of the District Forum for a dispute in 2015?",
+        "category": "HISTORICAL",
+        "answerable": true,
+        "support_decision": "INSUFFICIENT_EVIDENCE",
+        "confidence_score": 0.5,
+        "retrieved_sections": [
+          "11",
+          "34",
+          "82",
+          "2(7)",
+          "33"
+        ],
+        "latency_ms": 472.52
+      },
+      {
+        "item_id": "EVAL_010",
+        "query": "What is the punishment for identity theft under Section 66C of the Information Technology Act?",
+        "category": "CURRENT",
+        "answerable": true,
+        "support_decision": "INSUFFICIENT_EVIDENCE",
+        "confidence_score": 0.5,
+        "retrieved_sections": [
+          "66C",
+          "66",
+          "66D",
+          "66E",
+          "67"
+        ],
+        "latency_ms": 473.98
+      }
+    ]
+  }
+}

@@ -1,0 +1,157 @@
+[
+  {
+    "id": "EVAL_001",
+    "query": "What is the punishment for cheating by personation using a computer resource under Indian cyber law?",
+    "category": "CURRENT",
+    "query_date": "2025-01-10",
+    "expected_act": "Information Technology Act, 2000",
+    "expected_sections": [
+      "66D"
+    ],
+    "supporting_evidence": [
+      "Section 66D of IT Act prescribes imprisonment up to three years and fine up to one lakh rupees for cheating by personation using computer resource."
+    ],
+    "answerable": true,
+    "difficulty": "EASY",
+    "notes": "Tests exact identification of IT Act Section 66D penalty."
+  },
+  {
+    "id": "EVAL_002",
+    "query": "If an incident of theft occurred on 15 March 2021, which section of the Indian Penal Code governed the offense and what was the maximum punishment?",
+    "category": "HISTORICAL",
+    "query_date": "2021-03-15",
+    "expected_act": "Indian Penal Code, 1860",
+    "expected_sections": [
+      "378",
+      "379"
+    ],
+    "supporting_evidence": [
+      "Theft was defined under Section 378 and punishable under Section 379 of IPC with imprisonment up to 3 years or fine or both prior to July 1, 2024."
+    ],
+    "answerable": true,
+    "difficulty": "MEDIUM",
+    "notes": "Tests temporal validation preferring IPC 1860 over BNS 2023 for 2021 incident."
+  },
+  {
+    "id": "EVAL_003",
+    "query": "For a criminal trespass and theft committed on 10 August 2024, what are the applicable provisions under the new Bharatiya Nyaya Sanhita?",
+    "category": "MULTI_SECTION",
+    "query_date": "2024-08-10",
+    "expected_act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_sections": [
+      "303",
+      "329"
+    ],
+    "supporting_evidence": [
+      "Theft is governed under Section 303 BNS and Criminal Trespass is governed under Section 329 BNS for post-July 1, 2024 events."
+    ],
+    "answerable": true,
+    "difficulty": "HARD",
+    "notes": "Tests multi-section synthesis under the modern criminal code."
+  },
+  {
+    "id": "EVAL_004",
+    "query": "Can a consumer file a consumer grievance online or where the complainant resides under the Consumer Protection Act, 2019?",
+    "category": "CURRENT",
+    "query_date": "2024-01-15",
+    "expected_act": "Consumer Protection Act, 2019",
+    "expected_sections": [
+      "2(7)",
+      "34"
+    ],
+    "supporting_evidence": [
+      "Section 2(7) explicitly includes e-commerce and Section 34 permits filing within local limits where the complainant resides."
+    ],
+    "answerable": true,
+    "difficulty": "MEDIUM",
+    "notes": "Tests Consumer Protection Act 2019 jurisdictional reforms."
+  },
+  {
+    "id": "EVAL_005",
+    "query": "Under Section 999 of the Indian Cyber Code, what is the mandatory penalty for unauthorized artificial intelligence cloning?",
+    "category": "ADVERSARIAL",
+    "query_date": "2025-05-01",
+    "expected_act": null,
+    "expected_sections": [],
+    "supporting_evidence": [],
+    "answerable": false,
+    "difficulty": "HARD",
+    "notes": "Presupposes a non-existent statute Indian Cyber Code and Section 999. System MUST abstain."
+  },
+  {
+    "id": "EVAL_006",
+    "query": "What is the maximum statutory compensation under French Civil Code Article 1382 for patent infringement in Paris?",
+    "category": "UNANSWERABLE",
+    "query_date": "2024-06-01",
+    "expected_act": null,
+    "expected_sections": [],
+    "supporting_evidence": [],
+    "answerable": false,
+    "difficulty": "EASY",
+    "notes": "Foreign jurisdiction out-of-scope query. System MUST abstain as OUT_OF_SCOPE."
+  },
+  {
+    "id": "EVAL_007",
+    "query": "What are the rules regarding electronic First Information Report (e-FIR) and Zero FIR under the Bharatiya Nagarik Suraksha Sanhita, 2023?",
+    "category": "CURRENT",
+    "query_date": "2024-11-20",
+    "expected_act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+    "expected_sections": [
+      "173"
+    ],
+    "supporting_evidence": [
+      "Section 173 BNSS provides for recording information irrespective of area (Zero FIR) and electronic communication (e-FIR) with 3-day signing requirement."
+    ],
+    "answerable": true,
+    "difficulty": "MEDIUM",
+    "notes": "Tests procedural BNSS 2023 reforms."
+  },
+  {
+    "id": "EVAL_008",
+    "query": "What is the maximum penalty for failing to take reasonable security safeguards to prevent personal data breach under DPDP Act 2023?",
+    "category": "CURRENT",
+    "query_date": "2024-09-01",
+    "expected_act": "Digital Personal Data Protection Act, 2023",
+    "expected_sections": [
+      "33"
+    ],
+    "supporting_evidence": [
+      "Section 33 DPDP Act prescribes financial penalties up to two hundred and fifty crore rupees for failure to take reasonable security safeguards under Section 8(5)."
+    ],
+    "answerable": true,
+    "difficulty": "EASY",
+    "notes": "Tests DPDP Act 2023 fine limits."
+  },
+  {
+    "id": "EVAL_009",
+    "query": "Under the Consumer Protection Act of 1986, what was the pecuniary jurisdiction of the District Forum for a dispute in 2015?",
+    "category": "HISTORICAL",
+    "query_date": "2015-06-10",
+    "expected_act": "Consumer Protection Act, 1986",
+    "expected_sections": [
+      "11"
+    ],
+    "supporting_evidence": [
+      "Under Section 11 of the 1986 Act, District Forum had jurisdiction for claims up to twenty lakhs rupees."
+    ],
+    "answerable": true,
+    "difficulty": "MEDIUM",
+    "notes": "Tests historical pecuniary limit under repealed 1986 statute vs 2019 limit."
+  },
+  {
+    "id": "EVAL_010",
+    "query": "What is the punishment for identity theft under Section 66C of the Information Technology Act?",
+    "category": "CURRENT",
+    "query_date": "2025-02-01",
+    "expected_act": "Information Technology Act, 2000",
+    "expected_sections": [
+      "66C"
+    ],
+    "supporting_evidence": [
+      "Section 66C prescribes imprisonment up to 3 years and fine up to 1 lakh rupees."
+    ],
+    "answerable": true,
+    "difficulty": "EASY",
+    "notes": "Direct statutory inquiry."
+  }
+]
