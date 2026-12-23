@@ -27,6 +27,8 @@ def handle_query(req: QueryRequest):
             llm_provider=req.llm_provider,
             model_name=req.model_name
         )
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         logger.error(f"Error handling query: {e}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -39,8 +41,10 @@ def handle_chat(req: ChatRequest):
         user_messages = [m for m in req.messages if m.role == "user"]
         if not user_messages:
             raise HTTPException(status_code=400, detail="No user message provided in conversation.")
-        
-        latest_query = user_messages[-1].content
+
+        latest_query = user_messages[-1].content.strip()
+        if len(latest_query) < 3:
+            raise HTTPException(status_code=422, detail="Latest user message must be at least 3 characters.")
         # 1. Retrieve relevant statutory provisions + Supreme Court case precedents
         candidates = pipeline.fusion_engine.search(latest_query, top_k=settings.TOP_K_RETRIEVAL)
         reranked = pipeline.reranker.rerank(latest_query, candidates, top_k=req.top_k or 4)
@@ -140,6 +144,8 @@ def handle_search(req: SearchRequest):
             results=results,
             latency_ms=round(latency, 2)
         )
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         logger.error(f"Search error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -171,6 +177,8 @@ def handle_verify(req: VerificationRequest):
             overall_support_score=score,
             support_decision=decision
         )
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         logger.error(f"Verification error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -245,9 +253,32 @@ def get_sources_metadata():
 
 @router.get("/health")
 def health_check():
+    """Return service health along with live corpus and provider readiness metrics."""
+    try:
+        pipeline = LegalEvidencePipeline.get_instance()
+        statutes_count = len(pipeline.corpus)
+        case_law_count = len(pipeline.case_law_corpus)
+        groq_configured = pipeline.llm_service.groq_client is not None
+        corpus_ready = statutes_count > 0
+        status = "healthy" if corpus_ready else "degraded"
+    except Exception as exc:
+        logger.warning(f"Health readiness probe encountered error: {exc}")
+        statutes_count = 0
+        case_law_count = 0
+        groq_configured = bool(
+            settings.GROQ_API_KEY and settings.GROQ_API_KEY != "your_groq_api_key_here"
+        )
+        corpus_ready = False
+        status = "degraded"
+
     return {
-        "status": "healthy",
+        "status": status,
         "service": "Legal Evidence AI",
         "version": "1.0.0",
-        "environment": "production-ready"
+        "environment": settings.ENVIRONMENT,
+        "corpus_ready": corpus_ready,
+        "statutes_count": statutes_count,
+        "case_law_count": case_law_count,
+        "embedding_model": settings.EMBEDDING_MODEL_NAME,
+        "groq_configured": groq_configured,
     }
