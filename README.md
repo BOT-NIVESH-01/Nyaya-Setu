@@ -110,7 +110,7 @@ legal-evidence-ai/
 ├── data/
 │   ├── raw/                      # Authoritative India Code acts & Supreme Court QA CSV
 │   ├── processed/                # Normalized statutory & case-law chunks with temporal metadata
-│   └── evaluation/               # 10-item curated research evaluation dataset
+│   └── evaluation/               # 20-item curated research evaluation dataset
 ├── frontend/                     # React + TypeScript + Vite + Tailwind CSS
 │   ├── src/
 │   │   ├── components/           # Navbar, OllamaModal, ClaimVerificationTable, DisclaimerBanner

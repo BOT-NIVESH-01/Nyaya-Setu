@@ -23,7 +23,7 @@ def test_evaluation_dataset_integrity():
     assert os.path.exists(settings.EVALUATION_DATA_PATH)
     with open(settings.EVALUATION_DATA_PATH, "r", encoding="utf-8") as f:
         eval_data = json.load(f)
-    assert len(eval_data) == 10
+    assert len(eval_data) == 20
     categories = set(item["category"] for item in eval_data)
     assert "CURRENT" in categories
     assert "HISTORICAL" in categories

@@ -67,3 +67,83 @@ def test_query_date_extraction():
 
     d3 = TemporalValidator.extract_query_date("Can a person apply for bail today?")
     assert d3 is None
+
+
+def _make_statute(doc_id, act_name, act_code, section, effective_from, effective_to, status, superseded_by=None):
+    return LegalDocumentChunk(
+        document_id=doc_id,
+        act_name=act_name,
+        act_code=act_code,
+        section=section,
+        title=f"Section {section}",
+        text="Statutory provision text",
+        source="India Code",
+        source_url="https://indiacode.nic.in",
+        version="Test",
+        effective_from=effective_from,
+        effective_to=effective_to,
+        status=status,
+        superseded_by=superseded_by,
+    )
+
+
+def test_copra_1986_to_2019_transition_boundary():
+    copra_1986 = _make_statute(
+        "COPRA_1986_SEC_11", "Consumer Protection Act, 1986", "COPRA_1986",
+        "11", "1987-04-15", "2020-07-19", LegalStatus.SUPERSEDED, "COPRA_2019_SEC_34"
+    )
+    copra_2019 = _make_statute(
+        "COPRA_2019_SEC_34", "Consumer Protection Act, 2019", "COPRA_2019",
+        "34", "2020-07-20", None, LegalStatus.IN_FORCE
+    )
+
+    last_old_day = datetime(2020, 7, 19)
+    assert TemporalValidator.validate_provision(copra_1986, last_old_day)[0] == TemporalValidity.VALID
+    assert TemporalValidator.validate_provision(copra_2019, last_old_day)[0] == TemporalValidity.PRE_ENACTMENT
+
+    first_new_day = datetime(2020, 7, 20)
+    assert TemporalValidator.validate_provision(copra_1986, first_new_day)[0] == TemporalValidity.SUPERSEDED
+    assert TemporalValidator.validate_provision(copra_2019, first_new_day)[0] == TemporalValidity.VALID
+
+
+def test_iea_to_bsa_transition_boundary():
+    iea = _make_statute(
+        "IEA_SEC_65B", "Indian Evidence Act, 1872", "IEA",
+        "65B", "1872-09-01", "2024-06-30", LegalStatus.SUPERSEDED, "BSA_SEC_63"
+    )
+    bsa = _make_statute(
+        "BSA_SEC_63", "Bharatiya Sakshya Adhiniyam, 2023", "BSA",
+        "63", "2024-07-01", None, LegalStatus.IN_FORCE
+    )
+
+    assert TemporalValidator.validate_provision(iea, datetime(2024, 6, 30))[0] == TemporalValidity.VALID
+    assert TemporalValidator.validate_provision(bsa, datetime(2024, 6, 30))[0] == TemporalValidity.PRE_ENACTMENT
+
+    assert TemporalValidator.validate_provision(iea, datetime(2024, 7, 1))[0] == TemporalValidity.SUPERSEDED
+    assert TemporalValidator.validate_provision(bsa, datetime(2024, 7, 1))[0] == TemporalValidity.VALID
+
+
+def test_it_act_2008_amendment_boundary():
+    it_66d = _make_statute(
+        "IT_ACT_SEC_66D", "Information Technology Act, 2000", "IT_ACT",
+        "66D", "2009-10-27", None, LegalStatus.IN_FORCE
+    )
+    assert TemporalValidator.validate_provision(it_66d, datetime(2009, 10, 26))[0] == TemporalValidity.PRE_ENACTMENT
+    assert TemporalValidator.validate_provision(it_66d, datetime(2009, 10, 27))[0] == TemporalValidity.VALID
+
+
+def test_undated_query_status_and_ranking(sample_ipc_doc, sample_bns_doc):
+    assert TemporalValidator.validate_provision(sample_ipc_doc, None)[0] == TemporalValidity.SUPERSEDED
+    assert TemporalValidator.validate_provision(sample_bns_doc, None)[0] == TemporalValidity.VALID
+
+    from backend.app.models.schemas import ScoredEvidence
+    ev_list = [
+        ScoredEvidence(document=sample_bns_doc, rerank_score=0.95),
+        ScoredEvidence(document=sample_ipc_doc, rerank_score=0.70),
+    ]
+    ranked, resolved = TemporalValidator.filter_and_rank_evidence(
+        ev_list, "What law applied on 15 March 2021?"
+    )
+    assert resolved == "2021-03-15"
+    assert ranked[0].document.act_code == "IPC"
+    assert ranked[0].temporal_validity == TemporalValidity.VALID
