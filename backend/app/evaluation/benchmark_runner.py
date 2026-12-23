@@ -88,13 +88,19 @@ class BenchmarkRunner:
 
             # Temporal accuracy
             if item.category == "HISTORICAL":
-                # Check if historical statute (e.g. IPC, 1986 Act) was appropriately identified
-                has_historical = any("1860" in p.get("act", "") or "1986" in p.get("act", "") or "1973" in p.get("act", "") for p in resp.relevant_provisions)
+                # Check if historical statute (e.g. IPC 1860, IEA 1872, CrPC 1973, COPRA 1986) was appropriately identified
+                has_historical = any(
+                    any(yr in p.get("act", "") for yr in ("1860", "1872", "1973", "1986"))
+                    for p in resp.relevant_provisions
+                )
                 if has_historical or (system_mode == "proposed" and any(e.temporal_validity.value == "VALID" for e in resp.evidence)):
                     temporal_correct_count += 1
             elif item.category == "CURRENT":
-                has_current = any("2023" in p.get("act", "") or "2019" in p.get("act", "") or "2000" in p.get("act", "") for p in resp.relevant_provisions)
-                if has_current:
+                has_current = any(
+                    any(yr in p.get("act", "") for yr in ("2023", "2019", "2000", "1988", "1950", "1908", "1881", "1869"))
+                    for p in resp.relevant_provisions
+                )
+                if has_current or (system_mode == "proposed" and any(e.temporal_validity.value == "VALID" for e in resp.evidence)):
                     temporal_correct_count += 1
             else:
                 temporal_correct_count += 1

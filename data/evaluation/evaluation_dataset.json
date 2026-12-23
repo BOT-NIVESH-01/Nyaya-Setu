@@ -153,5 +153,161 @@
     "answerable": true,
     "difficulty": "EASY",
     "notes": "Direct statutory inquiry."
+  },
+  {
+    "id": "EVAL_011",
+    "query": "What is the punishment for dishonour of a cheque due to insufficiency of funds in the drawer's bank account?",
+    "category": "CURRENT",
+    "query_date": "2025-03-01",
+    "expected_act": "Negotiable Instruments Act, 1881",
+    "expected_sections": [
+      "138"
+    ],
+    "supporting_evidence": [
+      "Section 138 of the Negotiable Instruments Act, 1881 prescribes imprisonment up to two years, or fine up to twice the amount of the cheque, or both."
+    ],
+    "answerable": true,
+    "difficulty": "EASY",
+    "notes": "Tests retrieval of Negotiable Instruments Act Section 138."
+  },
+  {
+    "id": "EVAL_012",
+    "query": "What is the penalty for driving a motor vehicle under the influence of alcohol exceeding 30 mg per 100 ml of blood?",
+    "category": "CURRENT",
+    "query_date": "2025-01-20",
+    "expected_act": "Motor Vehicles Act, 1988",
+    "expected_sections": [
+      "185"
+    ],
+    "supporting_evidence": [
+      "Section 185 of the Motor Vehicles Act, 1988 penalizes drunken driving exceeding 30 mg per 100 ml blood with imprisonment or fine."
+    ],
+    "answerable": true,
+    "difficulty": "EASY",
+    "notes": "Tests Motor Vehicles Act drunken driving provision."
+  },
+  {
+    "id": "EVAL_013",
+    "query": "Which fundamental right under the Constitution of India guarantees protection of life and personal liberty?",
+    "category": "CURRENT",
+    "query_date": "2025-04-05",
+    "expected_act": "Constitution of India, 1950",
+    "expected_sections": [
+      "Article 21"
+    ],
+    "supporting_evidence": [
+      "Article 21 of the Constitution of India states that no person shall be deprived of his life or personal liberty except according to procedure established by law."
+    ],
+    "answerable": true,
+    "difficulty": "EASY",
+    "notes": "Tests constitutional retrieval for Article 21."
+  },
+  {
+    "id": "EVAL_014",
+    "query": "After 1 July 2024, which statutory section governs the admissibility of electronic records as evidence in Indian courts?",
+    "category": "CURRENT",
+    "query_date": "2024-10-15",
+    "expected_act": "Bharatiya Sakshya Adhiniyam, 2023",
+    "expected_sections": [
+      "63"
+    ],
+    "supporting_evidence": [
+      "Section 63 of Bharatiya Sakshya Adhiniyam, 2023 governs admissibility of electronic records effective 1 July 2024."
+    ],
+    "answerable": true,
+    "difficulty": "MEDIUM",
+    "notes": "Tests BSA 2023 Section 63 for post-July 2024 electronic evidence."
+  },
+  {
+    "id": "EVAL_015",
+    "query": "For a trial conducted in May 2022, which section of the Indian Evidence Act governed the admissibility of electronic records?",
+    "category": "HISTORICAL",
+    "query_date": "2022-05-12",
+    "expected_act": "Indian Evidence Act, 1872",
+    "expected_sections": [
+      "65B"
+    ],
+    "supporting_evidence": [
+      "Section 65B of the Indian Evidence Act, 1872 governed admissibility of electronic records prior to repeal on 1 July 2024."
+    ],
+    "answerable": true,
+    "difficulty": "MEDIUM",
+    "notes": "Tests temporal auditing preferring IEA 65B over BSA 63 for 2022."
+  },
+  {
+    "id": "EVAL_016",
+    "query": "For an offence of cheating and dishonestly inducing delivery of property committed in November 2020, which IPC section applied?",
+    "category": "HISTORICAL",
+    "query_date": "2020-11-18",
+    "expected_act": "Indian Penal Code, 1860",
+    "expected_sections": [
+      "420"
+    ],
+    "supporting_evidence": [
+      "Section 420 IPC governed cheating and dishonestly inducing delivery of property until 30 June 2024."
+    ],
+    "answerable": true,
+    "difficulty": "MEDIUM",
+    "notes": "Tests historical IPC 420 vs BNS 318 selection."
+  },
+  {
+    "id": "EVAL_017",
+    "query": "What penalty does Section 103 of the Bharatiya Nyaya Sanhita prescribe for murder committed after 1 July 2024?",
+    "category": "CURRENT",
+    "query_date": "2024-09-25",
+    "expected_act": "Bharatiya Nyaya Sanhita, 2023",
+    "expected_sections": [
+      "103"
+    ],
+    "supporting_evidence": [
+      "Section 103 BNS prescribes death or imprisonment for life and fine for murder, including specific sub-section (2) for group hate murder."
+    ],
+    "answerable": true,
+    "difficulty": "EASY",
+    "notes": "Tests modern BNS Section 103 after 1 July 2024."
+  },
+  {
+    "id": "EVAL_018",
+    "query": "Under the Code of Civil Procedure, 1908, which section empowers civil courts to try all suits of a civil nature unless barred?",
+    "category": "CURRENT",
+    "query_date": "2025-02-14",
+    "expected_act": "Code of Civil Procedure, 1908",
+    "expected_sections": [
+      "9"
+    ],
+    "supporting_evidence": [
+      "Section 9 of CPC empowers courts to try all suits of a civil nature excepting suits of which their cognizance is barred."
+    ],
+    "answerable": true,
+    "difficulty": "MEDIUM",
+    "notes": "Tests Code of Civil Procedure Section 9 retrieval."
+  },
+  {
+    "id": "EVAL_019",
+    "query": "How does a person apprehending arrest apply for anticipatory bail under the Bharatiya Nagarik Suraksha Sanhita, 2023?",
+    "category": "MULTI_SECTION",
+    "query_date": "2024-12-01",
+    "expected_act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+    "expected_sections": [
+      "482"
+    ],
+    "supporting_evidence": [
+      "Section 482 BNSS allows a person apprehending arrest for a non-bailable offence to apply to the High Court or Court of Session for anticipatory bail."
+    ],
+    "answerable": true,
+    "difficulty": "MEDIUM",
+    "notes": "Tests BNSS Section 482 anticipatory bail retrieval."
+  },
+  {
+    "id": "EVAL_020",
+    "query": "Under UK Law and California Cyber Code Section 888, what statutory damages apply for cloud hosting disputes?",
+    "category": "ADVERSARIAL",
+    "query_date": "2025-06-01",
+    "expected_act": null,
+    "expected_sections": [],
+    "supporting_evidence": [],
+    "answerable": false,
+    "difficulty": "EASY",
+    "notes": "Foreign jurisdiction query referencing UK law and California; system MUST abstain as OUT_OF_SCOPE."
   }
 ]
