@@ -33,4 +33,7 @@ class CrossEncoderReranker:
                 reranked.append(cand)
 
         reranked.sort(key=lambda x: x.rerank_score, reverse=True)
+        logger.debug(
+            f"Reranked {len(candidates)} candidates -> {len(reranked)} passing threshold {settings.RERANK_THRESHOLD}"
+        )
         return reranked[:top_k]

@@ -41,3 +41,31 @@ def test_case_law_corpus_integrity():
         assert doc.act_code == "SC_CASE_LAW"
         assert doc.document_id.startswith("SC_CASE_")
         assert doc.text
+
+
+def test_public_act_noise_stripping_and_stub_filtering():
+    from backend.app.ingestion.ingest_public_acts import _strip_noise, _is_repealed_stub, _extract_row_fields
+
+    noisy = "[Context: This section is from BNS 2023.]\n\n103. Punishment\ufffdWhoever commits murder."
+    cleaned = _strip_noise(noisy)
+    assert not cleaned.startswith("[Context:")
+    assert "\ufffd" not in cleaned
+    assert "Whoever commits murder." in cleaned
+
+    assert _is_repealed_stub("[Repealed by the A. O. 1950]") is True
+    assert _is_repealed_stub("Too short") is True
+    assert _is_repealed_stub("Whoever commits theft shall be punished with imprisonment up to three years.") is False
+
+    coi_row = {"article": 21, "title": "Protection of life", "description": "No person shall be deprived of his life."}
+    sec, title, text, chapter = _extract_row_fields(coi_row, "constitution", "COI")
+    assert sec == "Article 21"
+    assert chapter == "Constitution of India"
+    assert "deprived of his life" in text
+
+
+def test_case_law_effective_date_parsing():
+    from backend.app.ingestion.ingest_case_law import _parse_effective_date
+
+    assert _parse_effective_date("2018-08-01", "2018") == "2018-08-01"
+    assert _parse_effective_date("", "2021") == "2021-01-01"
+    assert _parse_effective_date("", "0") is None
