@@ -29,9 +29,9 @@ Given a query timestamp T_q and passage temporal span [T_start, T_end]:
 - UNDETERMINED: T_q is unspecified
 
 ### 2.4 Atomic Claim Verification & Support Score
-The generated answer A is decomposed into atomic claims C = {c_1, c_2, ..., c_m}. For each claim c_i and top evidence passages E = {e_1, ..., e_K}:
-P(Entail | c_i, E) = max_{e in E} NLI_entail(c_i, e)
-SupportScore(A, E) = (1 / |C|) * sum_{i=1}^{|C|} 1[P(Entail | c_i, E) >= tau_entail]
+The generated answer $A$ is decomposed into atomic claims $C = \{c_1, c_2, \dots, c_m\}$ (when formatted in the 4-section citizen structure, substantive legal claims from *In Plain English* and *Applicable Indian Laws & Sections* are isolated prior to verification). For each claim $c_i$ and top evidence passages $E = \{e_1, \dots, e_K\}$:
+- `Sim(c_i, E) = max_{e in E} dot(embed(c_i), embed(e))` using `all-MiniLM-L6-v2`
+- `SupportScore(A, E) = (1 / |C|) * sum_{i=1}^{|C|} 1[Sim(c_i, E) >= tau_entail]` (`tau_entail = 0.65`)
 
 ### 2.5 Controlled Abstention Decision Rule
 The decision D(A, E, T_q) is formulated as:
