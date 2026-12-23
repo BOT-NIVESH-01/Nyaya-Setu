@@ -1,16 +1,16 @@
 {
   "system_name": "standard_rag",
-  "total_queries": 10,
-  "precision_at_k": 0.16,
-  "recall_at_k": 0.7273,
-  "mrr": 0.875,
-  "citation_accuracy": 80.0,
+  "total_queries": 20,
+  "precision_at_k": 0.14,
+  "recall_at_k": 0.7,
+  "mrr": 0.7647,
+  "citation_accuracy": 85.0,
   "temporal_accuracy": 100.0,
   "unsupported_claim_rate": 0.0,
   "abstention_precision": 1.0,
   "abstention_recall": 0.0,
   "abstention_f1": 0.0,
-  "avg_latency_ms": 20.1,
+  "avg_latency_ms": 18.81,
   "detailed_results": [
     {
       "item_id": "EVAL_001",
@@ -26,7 +26,7 @@
         "66C",
         "416"
       ],
-      "latency_ms": 26.78
+      "latency_ms": 29.68
     },
     {
       "item_id": "EVAL_002",
@@ -42,7 +42,7 @@
         "39",
         "392"
       ],
-      "latency_ms": 28.3
+      "latency_ms": 20.19
     },
     {
       "item_id": "EVAL_003",
@@ -58,7 +58,7 @@
         "43",
         "218"
       ],
-      "latency_ms": 23.96
+      "latency_ms": 19.62
     },
     {
       "item_id": "EVAL_004",
@@ -74,7 +74,7 @@
         "66",
         "2(7)"
       ],
-      "latency_ms": 21.62
+      "latency_ms": 18.35
     },
     {
       "item_id": "EVAL_005",
@@ -90,7 +90,7 @@
         "475",
         "476"
       ],
-      "latency_ms": 17.88
+      "latency_ms": 22.81
     },
     {
       "item_id": "EVAL_006",
@@ -106,7 +106,7 @@
         "163",
         "357B"
       ],
-      "latency_ms": 15.99
+      "latency_ms": 17.09
     },
     {
       "item_id": "EVAL_007",
@@ -122,7 +122,7 @@
         "29A",
         "530"
       ],
-      "latency_ms": 18.06
+      "latency_ms": 32.56
     },
     {
       "item_id": "EVAL_008",
@@ -138,7 +138,7 @@
         "66D",
         "406"
       ],
-      "latency_ms": 16.81
+      "latency_ms": 17.04
     },
     {
       "item_id": "EVAL_009",
@@ -154,7 +154,7 @@
         "175",
         "6"
       ],
-      "latency_ms": 16.09
+      "latency_ms": 17.48
     },
     {
       "item_id": "EVAL_010",
@@ -170,7 +170,167 @@
         "66E",
         "33"
       ],
-      "latency_ms": 15.47
+      "latency_ms": 17.43
+    },
+    {
+      "item_id": "EVAL_011",
+      "query": "What is the punishment for dishonour of a cheque due to insufficiency of funds in the drawer's bank account?",
+      "category": "CURRENT",
+      "answerable": true,
+      "support_decision": "SUPPORTED",
+      "confidence_score": 0.7,
+      "retrieved_sections": [
+        "138",
+        "84",
+        "31",
+        "140",
+        "30"
+      ],
+      "latency_ms": 16.62
+    },
+    {
+      "item_id": "EVAL_012",
+      "query": "What is the penalty for driving a motor vehicle under the influence of alcohol exceeding 30 mg per 100 ml of blood?",
+      "category": "CURRENT",
+      "answerable": true,
+      "support_decision": "SUPPORTED",
+      "confidence_score": 0.7,
+      "retrieved_sections": [
+        "185",
+        "183",
+        "203",
+        "194C",
+        "194D"
+      ],
+      "latency_ms": 15.18
+    },
+    {
+      "item_id": "EVAL_013",
+      "query": "Which fundamental right under the Constitution of India guarantees protection of life and personal liberty?",
+      "category": "CURRENT",
+      "answerable": true,
+      "support_decision": "SUPPORTED",
+      "confidence_score": 0.7,
+      "retrieved_sections": [
+        "Article 21",
+        "Article 32",
+        "Article 41",
+        "Article 31C",
+        "Article 39"
+      ],
+      "latency_ms": 16.56
+    },
+    {
+      "item_id": "EVAL_014",
+      "query": "After 1 July 2024, which statutory section governs the admissibility of electronic records as evidence in Indian courts?",
+      "category": "CURRENT",
+      "answerable": true,
+      "support_decision": "SUPPORTED",
+      "confidence_score": 0.7,
+      "retrieved_sections": [
+        "62",
+        "65A",
+        "90A",
+        "81A",
+        "85B"
+      ],
+      "latency_ms": 16.18
+    },
+    {
+      "item_id": "EVAL_015",
+      "query": "For a trial conducted in May 2022, which section of the Indian Evidence Act governed the admissibility of electronic records?",
+      "category": "HISTORICAL",
+      "answerable": true,
+      "support_decision": "SUPPORTED",
+      "confidence_score": 0.7,
+      "retrieved_sections": [
+        "65A",
+        "62",
+        "81A",
+        "131",
+        "85A"
+      ],
+      "latency_ms": 17.66
+    },
+    {
+      "item_id": "EVAL_016",
+      "query": "For an offence of cheating and dishonestly inducing delivery of property committed in November 2020, which IPC section applied?",
+      "category": "HISTORICAL",
+      "answerable": true,
+      "support_decision": "SUPPORTED",
+      "confidence_score": 0.7,
+      "retrieved_sections": [
+        "182",
+        "105D",
+        "202",
+        "420",
+        "461"
+      ],
+      "latency_ms": 16.01
+    },
+    {
+      "item_id": "EVAL_017",
+      "query": "What penalty does Section 103 of the Bharatiya Nyaya Sanhita prescribe for murder committed after 1 July 2024?",
+      "category": "CURRENT",
+      "answerable": true,
+      "support_decision": "SUPPORTED",
+      "confidence_score": 0.7,
+      "retrieved_sections": [
+        "105",
+        "200",
+        "103",
+        "148",
+        "13"
+      ],
+      "latency_ms": 16.33
+    },
+    {
+      "item_id": "EVAL_018",
+      "query": "Under the Code of Civil Procedure, 1908, which section empowers civil courts to try all suits of a civil nature unless barred?",
+      "category": "CURRENT",
+      "answerable": true,
+      "support_decision": "SUPPORTED",
+      "confidence_score": 0.7,
+      "retrieved_sections": [
+        "71",
+        "15",
+        "141",
+        "107",
+        "100A."
+      ],
+      "latency_ms": 15.74
+    },
+    {
+      "item_id": "EVAL_019",
+      "query": "How does a person apprehending arrest apply for anticipatory bail under the Bharatiya Nagarik Suraksha Sanhita, 2023?",
+      "category": "MULTI_SECTION",
+      "answerable": true,
+      "support_decision": "SUPPORTED",
+      "confidence_score": 0.7,
+      "retrieved_sections": [
+        "47",
+        "92",
+        "83",
+        "41",
+        "482"
+      ],
+      "latency_ms": 17.25
+    },
+    {
+      "item_id": "EVAL_020",
+      "query": "Under UK Law and California Cyber Code Section 888, what statutory damages apply for cloud hosting disputes?",
+      "category": "ADVERSARIAL",
+      "answerable": false,
+      "support_decision": "SUPPORTED",
+      "confidence_score": 0.7,
+      "retrieved_sections": [
+        "43",
+        "33",
+        "95",
+        "175",
+        "66"
+      ],
+      "latency_ms": 16.48
     }
   ]
 }

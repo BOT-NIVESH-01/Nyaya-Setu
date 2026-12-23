@@ -1,16 +1,16 @@
 {
   "system_name": "llm_only",
-  "total_queries": 10,
+  "total_queries": 20,
   "precision_at_k": 0.0,
   "recall_at_k": 0.0,
   "mrr": 0.0,
-  "citation_accuracy": 20.0,
-  "temporal_accuracy": 30.0,
+  "citation_accuracy": 15.0,
+  "temporal_accuracy": 25.0,
   "unsupported_claim_rate": 0.0,
-  "abstention_precision": 0.2,
+  "abstention_precision": 0.15,
   "abstention_recall": 1.0,
-  "abstention_f1": 0.3333,
-  "avg_latency_ms": 0.03,
+  "abstention_f1": 0.2609,
+  "avg_latency_ms": 0.02,
   "detailed_results": [
     {
       "item_id": "EVAL_001",
@@ -40,7 +40,7 @@
       "support_decision": "INSUFFICIENT_EVIDENCE",
       "confidence_score": 0.3,
       "retrieved_sections": [],
-      "latency_ms": 0.03
+      "latency_ms": 0.02
     },
     {
       "item_id": "EVAL_004",
@@ -50,7 +50,7 @@
       "support_decision": "INSUFFICIENT_EVIDENCE",
       "confidence_score": 0.3,
       "retrieved_sections": [],
-      "latency_ms": 0.02
+      "latency_ms": 0.03
     },
     {
       "item_id": "EVAL_005",
@@ -60,7 +60,7 @@
       "support_decision": "INSUFFICIENT_EVIDENCE",
       "confidence_score": 0.3,
       "retrieved_sections": [],
-      "latency_ms": 0.01
+      "latency_ms": 0.02
     },
     {
       "item_id": "EVAL_006",
@@ -70,7 +70,7 @@
       "support_decision": "INSUFFICIENT_EVIDENCE",
       "confidence_score": 0.3,
       "retrieved_sections": [],
-      "latency_ms": 0.04
+      "latency_ms": 0.02
     },
     {
       "item_id": "EVAL_007",
@@ -80,7 +80,7 @@
       "support_decision": "INSUFFICIENT_EVIDENCE",
       "confidence_score": 0.3,
       "retrieved_sections": [],
-      "latency_ms": 0.04
+      "latency_ms": 0.01
     },
     {
       "item_id": "EVAL_008",
@@ -90,7 +90,7 @@
       "support_decision": "INSUFFICIENT_EVIDENCE",
       "confidence_score": 0.3,
       "retrieved_sections": [],
-      "latency_ms": 0.01
+      "latency_ms": 0.02
     },
     {
       "item_id": "EVAL_009",
@@ -107,6 +107,106 @@
       "query": "What is the punishment for identity theft under Section 66C of the Information Technology Act?",
       "category": "CURRENT",
       "answerable": true,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.01
+    },
+    {
+      "item_id": "EVAL_011",
+      "query": "What is the punishment for dishonour of a cheque due to insufficiency of funds in the drawer's bank account?",
+      "category": "CURRENT",
+      "answerable": true,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.02
+    },
+    {
+      "item_id": "EVAL_012",
+      "query": "What is the penalty for driving a motor vehicle under the influence of alcohol exceeding 30 mg per 100 ml of blood?",
+      "category": "CURRENT",
+      "answerable": true,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.01
+    },
+    {
+      "item_id": "EVAL_013",
+      "query": "Which fundamental right under the Constitution of India guarantees protection of life and personal liberty?",
+      "category": "CURRENT",
+      "answerable": true,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.01
+    },
+    {
+      "item_id": "EVAL_014",
+      "query": "After 1 July 2024, which statutory section governs the admissibility of electronic records as evidence in Indian courts?",
+      "category": "CURRENT",
+      "answerable": true,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.02
+    },
+    {
+      "item_id": "EVAL_015",
+      "query": "For a trial conducted in May 2022, which section of the Indian Evidence Act governed the admissibility of electronic records?",
+      "category": "HISTORICAL",
+      "answerable": true,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.01
+    },
+    {
+      "item_id": "EVAL_016",
+      "query": "For an offence of cheating and dishonestly inducing delivery of property committed in November 2020, which IPC section applied?",
+      "category": "HISTORICAL",
+      "answerable": true,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.01
+    },
+    {
+      "item_id": "EVAL_017",
+      "query": "What penalty does Section 103 of the Bharatiya Nyaya Sanhita prescribe for murder committed after 1 July 2024?",
+      "category": "CURRENT",
+      "answerable": true,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.01
+    },
+    {
+      "item_id": "EVAL_018",
+      "query": "Under the Code of Civil Procedure, 1908, which section empowers civil courts to try all suits of a civil nature unless barred?",
+      "category": "CURRENT",
+      "answerable": true,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.01
+    },
+    {
+      "item_id": "EVAL_019",
+      "query": "How does a person apprehending arrest apply for anticipatory bail under the Bharatiya Nagarik Suraksha Sanhita, 2023?",
+      "category": "MULTI_SECTION",
+      "answerable": true,
+      "support_decision": "INSUFFICIENT_EVIDENCE",
+      "confidence_score": 0.3,
+      "retrieved_sections": [],
+      "latency_ms": 0.01
+    },
+    {
+      "item_id": "EVAL_020",
+      "query": "Under UK Law and California Cyber Code Section 888, what statutory damages apply for cloud hosting disputes?",
+      "category": "ADVERSARIAL",
+      "answerable": false,
       "support_decision": "INSUFFICIENT_EVIDENCE",
       "confidence_score": 0.3,
       "retrieved_sections": [],
