@@ -4,6 +4,7 @@ from backend.app.models.schemas import LegalDocumentChunk, ScoredEvidence
 from backend.app.retrieval.bm25_engine import BM25Engine
 from backend.app.retrieval.vector_engine import VectorEngine
 from backend.app.utils.logger import get_logger
+from backend.app.utils.text_cleaner import expand_statutory_crosswalk
 
 logger = get_logger("fusion")
 
@@ -23,8 +24,9 @@ class HybridFusionEngine:
         w_bm25 = bm25_weight if bm25_weight is not None else settings.BM25_WEIGHT
         w_vec = vector_weight if vector_weight is not None else settings.VECTOR_WEIGHT
 
-        bm25_results = self.bm25_engine.search(query, top_k=top_k)
-        vector_results = self.vector_engine.search(query, top_k=top_k)
+        expanded_query = expand_statutory_crosswalk(query)
+        bm25_results = self.bm25_engine.search(expanded_query, top_k=top_k)
+        vector_results = self.vector_engine.search(expanded_query, top_k=top_k)
 
         # Map document_id -> ScoredEvidence
         doc_map: Dict[str, ScoredEvidence] = {}

@@ -89,3 +89,14 @@ def test_vector_engine_disk_cache_hit_and_invalidation(tmp_path, monkeypatch):
         meta3 = json.load(f)
     assert meta3["fingerprint"] != meta1["fingerprint"]
     assert not np.allclose(v1.embeddings[1], v3.embeddings[1])
+
+
+def test_statutory_crosswalk_expansion(pipeline):
+    from backend.app.utils.text_cleaner import expand_statutory_crosswalk
+
+    expanded = expand_statutory_crosswalk("What replaced Section 420 IPC?")
+    assert "BNS Section 318" in expanded
+
+    results = pipeline.fusion_engine.search("What is the modern equivalent of Section 420 IPC?", top_k=25)
+    act_sections = {(r.document.act_code, r.document.section) for r in results}
+    assert ("BNS", "318") in act_sections or ("IPC", "420") in act_sections
