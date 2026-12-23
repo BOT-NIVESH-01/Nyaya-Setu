@@ -27,6 +27,8 @@ def handle_query(req: QueryRequest):
             llm_provider=req.llm_provider,
             model_name=req.model_name
         )
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         logger.error(f"Error handling query: {e}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -39,8 +41,10 @@ def handle_chat(req: ChatRequest):
         user_messages = [m for m in req.messages if m.role == "user"]
         if not user_messages:
             raise HTTPException(status_code=400, detail="No user message provided in conversation.")
-        
-        latest_query = user_messages[-1].content
+
+        latest_query = user_messages[-1].content.strip()
+        if len(latest_query) < 3:
+            raise HTTPException(status_code=422, detail="Latest user message must be at least 3 characters.")
         # 1. Retrieve relevant statutory provisions + Supreme Court case precedents
         candidates = pipeline.fusion_engine.search(latest_query, top_k=settings.TOP_K_RETRIEVAL)
         reranked = pipeline.reranker.rerank(latest_query, candidates, top_k=req.top_k or 4)
@@ -140,6 +144,8 @@ def handle_search(req: SearchRequest):
             results=results,
             latency_ms=round(latency, 2)
         )
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         logger.error(f"Search error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -171,6 +177,8 @@ def handle_verify(req: VerificationRequest):
             overall_support_score=score,
             support_decision=decision
         )
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         logger.error(f"Verification error: {e}")
         raise HTTPException(status_code=500, detail=str(e))

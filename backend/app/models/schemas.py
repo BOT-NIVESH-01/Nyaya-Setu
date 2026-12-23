@@ -1,6 +1,38 @@
+import re
+from datetime import datetime
 from typing import List, Optional, Dict, Any
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from enum import Enum
+
+_ISO_DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_VALID_RETRIEVAL_MODES = {"proposed", "hybrid_reranked", "hybrid_rag", "standard_rag", "llm_only"}
+_VALID_SEARCH_MODES = {"bm25", "vector", "hybrid", "reranked"}
+_VALID_SEARCH_SCOPES = {"all", "statutes", "case_law"}
+_VALID_CHAT_ROLES = {"user", "assistant", "system"}
+
+
+def _clean_text(value: str, min_len: int, field_name: str) -> str:
+    """Strip surrounding whitespace and enforce minimum length on text inputs."""
+    cleaned = value.strip()
+    if len(cleaned) < min_len:
+        raise ValueError(f"{field_name} must contain at least {min_len} non-whitespace characters.")
+    return cleaned
+
+
+def _validate_iso_date(value: Optional[str]) -> Optional[str]:
+    """Validate optional YYYY-MM-DD calendar date string; treat blank string as None."""
+    if value is None:
+        return None
+    cleaned = value.strip()
+    if not cleaned:
+        return None
+    if not _ISO_DATE_PATTERN.match(cleaned):
+        raise ValueError("query_date must use strict YYYY-MM-DD format.")
+    try:
+        datetime.strptime(cleaned, "%Y-%m-%d")
+    except ValueError as exc:
+        raise ValueError(f"query_date is not a valid calendar date: {cleaned}") from exc
+    return cleaned
 
 class LegalStatus(str, Enum):
     IN_FORCE = "IN_FORCE"
@@ -55,12 +87,30 @@ class ScoredEvidence(BaseModel):
     temporal_note: Optional[str] = None
 
 class QueryRequest(BaseModel):
-    query: str
+    query: str = Field(..., min_length=3, max_length=2000)
     query_date: Optional[str] = None
     retrieval_mode: Optional[str] = "proposed"
-    top_k: Optional[int] = 5
+    top_k: Optional[int] = Field(default=5, ge=1, le=25)
     llm_provider: Optional[str] = None # ollama | groq | fallback
     model_name: Optional[str] = None
+
+    @field_validator("query")
+    @classmethod
+    def validate_query(cls, v: str) -> str:
+        return _clean_text(v, 3, "query")
+
+    @field_validator("query_date")
+    @classmethod
+    def validate_query_date(cls, v: Optional[str]) -> Optional[str]:
+        return _validate_iso_date(v)
+
+    @field_validator("retrieval_mode")
+    @classmethod
+    def validate_retrieval_mode(cls, v: Optional[str]) -> str:
+        mode = (v or "proposed").strip().lower()
+        if mode not in _VALID_RETRIEVAL_MODES:
+            raise ValueError(f"retrieval_mode must be one of {sorted(_VALID_RETRIEVAL_MODES)}.")
+        return mode
 
 class AtomicClaim(BaseModel):
     claim: str
@@ -88,10 +138,31 @@ class QueryResponse(BaseModel):
     disclaimer: str = "This system provides legal information and research assistance and does not replace qualified legal advice."
 
 class SearchRequest(BaseModel):
-    query: str
-    top_k: Optional[int] = 10
+    query: str = Field(..., min_length=2, max_length=1000)
+    top_k: Optional[int] = Field(default=10, ge=1, le=25)
     mode: Optional[str] = "hybrid"
     scope: Optional[str] = "all"  # "all" | "statutes" | "case_law"
+
+    @field_validator("query")
+    @classmethod
+    def validate_search_query(cls, v: str) -> str:
+        return _clean_text(v, 2, "query")
+
+    @field_validator("mode")
+    @classmethod
+    def validate_mode(cls, v: Optional[str]) -> str:
+        mode = (v or "hybrid").strip().lower()
+        if mode not in _VALID_SEARCH_MODES:
+            raise ValueError(f"mode must be one of {sorted(_VALID_SEARCH_MODES)}.")
+        return mode
+
+    @field_validator("scope")
+    @classmethod
+    def validate_scope(cls, v: Optional[str]) -> str:
+        scope = (v or "all").strip().lower()
+        if scope not in _VALID_SEARCH_SCOPES:
+            raise ValueError(f"scope must be one of {sorted(_VALID_SEARCH_SCOPES)}.")
+        return scope
 
 class SearchResponse(BaseModel):
     query: str
@@ -100,8 +171,16 @@ class SearchResponse(BaseModel):
     latency_ms: float
 
 class VerificationRequest(BaseModel):
-    claims: List[str]
-    evidence_texts: List[str]
+    claims: List[str] = Field(..., min_length=1)
+    evidence_texts: List[str] = Field(..., min_length=1)
+
+    @field_validator("claims", "evidence_texts")
+    @classmethod
+    def validate_non_empty_items(cls, items: List[str]) -> List[str]:
+        cleaned = [item.strip() for item in items if item and item.strip()]
+        if not cleaned:
+            raise ValueError("List must contain at least one non-empty string.")
+        return cleaned
 
 class VerificationResponse(BaseModel):
     verified_claims: List[AtomicClaim]
@@ -147,12 +226,25 @@ class EvaluationMetrics(BaseModel):
 
 class ChatMessage(BaseModel):
     role: str  # "user" | "assistant" | "system"
-    content: str
+    content: str = Field(..., min_length=1, max_length=4000)
     timestamp: Optional[str] = None
 
+    @field_validator("role")
+    @classmethod
+    def validate_role(cls, v: str) -> str:
+        role = v.strip().lower()
+        if role not in _VALID_CHAT_ROLES:
+            raise ValueError(f"role must be one of {sorted(_VALID_CHAT_ROLES)}.")
+        return role
+
+    @field_validator("content")
+    @classmethod
+    def validate_content(cls, v: str) -> str:
+        return _clean_text(v, 1, "content")
+
 class ChatRequest(BaseModel):
-    messages: List[ChatMessage]
-    top_k: Optional[int] = 4
+    messages: List[ChatMessage] = Field(..., min_length=1)
+    top_k: Optional[int] = Field(default=4, ge=1, le=25)
     model_name: Optional[str] = None
 
 class ChatResponse(BaseModel):
