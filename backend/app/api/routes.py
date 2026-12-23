@@ -253,9 +253,32 @@ def get_sources_metadata():
 
 @router.get("/health")
 def health_check():
+    """Return service health along with live corpus and provider readiness metrics."""
+    try:
+        pipeline = LegalEvidencePipeline.get_instance()
+        statutes_count = len(pipeline.corpus)
+        case_law_count = len(pipeline.case_law_corpus)
+        groq_configured = pipeline.llm_service.groq_client is not None
+        corpus_ready = statutes_count > 0
+        status = "healthy" if corpus_ready else "degraded"
+    except Exception as exc:
+        logger.warning(f"Health readiness probe encountered error: {exc}")
+        statutes_count = 0
+        case_law_count = 0
+        groq_configured = bool(
+            settings.GROQ_API_KEY and settings.GROQ_API_KEY != "your_groq_api_key_here"
+        )
+        corpus_ready = False
+        status = "degraded"
+
     return {
-        "status": "healthy",
+        "status": status,
         "service": "Legal Evidence AI",
         "version": "1.0.0",
-        "environment": "production-ready"
+        "environment": settings.ENVIRONMENT,
+        "corpus_ready": corpus_ready,
+        "statutes_count": statutes_count,
+        "case_law_count": case_law_count,
+        "embedding_model": settings.EMBEDDING_MODEL_NAME,
+        "groq_configured": groq_configured,
     }
